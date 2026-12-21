@@ -38,6 +38,13 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.secretName }}
                   key: {{ .Values.secretKey }}
+          {{- with .Values.braveSearchSecretName }}
+            - name: BRAVE_SEARCH_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ . | quote }}
+                  key: api-key
+          {{- end }}
             - name: SEARXNG_BASE_URL
               value: /
             - name: UWSGI_WORKERS

@@ -36,3 +36,33 @@ helm template searxng helm/blablador-searxng -f helm/blablador-searxng/ci/test-v
 
 Release tags (`vX.Y.Z`) match `version` in `helm/blablador-searxng/Chart.yaml` and are
 referenced by the Argo CD Application in `blablador-k8s`.
+
+## Brave Search API
+
+After promoting an image and chart with the freshness fix, create a Secret
+named `searxng-brave-search` in the `searxng` namespace with the key
+`api-key`. Use a SealedSecret for GitOps. Its decrypted Secret must have the
+same name, namespace and key. Keep the token out of Helm values and ConfigMaps.
+
+Set `braveSearchSecretName: searxng-brave-search` in the deployment repository's
+`apps/searxng/values.yaml`. Add the following entry to the existing engine list
+in the SearXNG settings ConfigMap.
+
+```yaml
+- name: braveapi
+  inactive: false
+  disabled: true
+```
+
+This keeps Brave opt-in during testing. After sync, test the explicit engine
+and verify the response has usable links and no Brave errors.
+
+```sh
+curl -fsSG https://search.blablador.fz-juelich.de/search \
+  --data-urlencode 'q=Rust retain_mut' \
+  -d 'format=json&engines=braveapi&time_range=year'
+```
+
+The adapter sends `freshness=py` for `time_range=year`. Brave measures
+freshness by page age, which can reflect either publication or modification.
+Restart the SearXNG pods after rotating the environment-backed Secret.

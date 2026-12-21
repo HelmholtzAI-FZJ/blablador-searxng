@@ -14,6 +14,9 @@ configMapName: searxng-config
 # Secret with the SearXNG server secret_key under secretKey.
 secretName: searxng-secret
 secretKey: secret-key
+# Optional existing Secret containing the Brave Search API key under api-key.
+braveSearchSecretName: ""
+
 
 settingsPath: /etc/searxng/settings.yml
 pluginName: blablador_relevance.py
