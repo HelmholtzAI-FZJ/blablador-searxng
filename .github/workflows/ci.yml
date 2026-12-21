@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.16.4
+      - name: Lint chart
+        run: helm lint helm/blablador-searxng -f helm/blablador-searxng/ci/test-values.yaml
+      - name: Render chart
+        run: helm template searxng helm/blablador-searxng -f helm/blablador-searxng/ci/test-values.yaml > /dev/null

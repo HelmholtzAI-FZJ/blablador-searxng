@@ -1,0 +1,2 @@
+SearXNG is deployed as {{ include "blablador-searxng.fullname" . }}.
+ConfigMap {{ .Values.configMapName }} and Secret {{ .Values.secretName }} must exist in the namespace.

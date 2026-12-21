@@ -1,0 +1,47 @@
+fullnameOverride: searxng
+replicaCount: 1
+
+image:
+  repository: registry.jsc.fz-juelich.de/kaas/rke2-clusters/blablador/bla-searxng
+  # Prefer an immutable digest in production; tag is a fallback for local testing.
+  digest: ""
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# ConfigMap with settings.yml and blablador_relevance.py (owned by the deployment repo).
+configMapName: searxng-config
+# Secret with the SearXNG server secret_key under secretKey.
+secretName: searxng-secret
+secretKey: secret-key
+
+settingsPath: /etc/searxng/settings.yml
+pluginName: blablador_relevance.py
+pluginPath: /usr/local/searxng/searx/plugins/blablador_relevance.py
+workers: 4
+
+service:
+  type: NodePort
+  port: 8080
+  targetPort: 8080
+  nodePort: 30080
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod-cluster
+  hosts:
+    - host: search.blablador.fz-juelich.de
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - hosts:
+        - search.blablador.fz-juelich.de
+      secretName: blablador-tls-search
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

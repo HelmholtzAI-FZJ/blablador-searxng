@@ -1,0 +1,16 @@
+apiVersion: v2
+name: blablador-searxng
+description: SearXNG metasearch instance for Blablador (search.blablador.fz-juelich.de)
+type: application
+version: 0.2.0
+appVersion: "2026.12.12"
+keywords:
+  - searxng
+  - search
+  - blablador
+home: https://search.blablador.fz-juelich.de
+sources:
+  - https://github.com/HelmholtzAI-FZJ/blablador-searxng
+maintainers:
+  - name: HelmholtzAI-FZJ
+    url: https://github.com/HelmholtzAI-FZJ
